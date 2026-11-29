@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kivart US Demand Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE an interview story told like a Kivart brand page: few words, big pictures
+   IDEA kivartlabs.com itself: full-bleed lifestyle photos on pink and peach with crimson type
+   PICTURE Kivart's own photos (earbuds in hand, models wearing earbuds, gift box, welcome-sound speaker), text set on them
+   COLOUR Kivart crimson #c22b54, ink #171717, white, blush #f6dfe7, peach from the photos
+   TYPE Inter 800/900 for titles, Inter 400/500 text, uppercase nav like Kivart's
+   LAYOUT one idea per screen; photo bands with text on the empty side; numbers large; detail folded into "See the data" */
+:root{color-scheme:light;--bg:#fff;--ink:#171717;--soft:#4b4448;--line:#eadfe3;--blush:#f6dfe7;--crim:#c22b54;--deep:#1a1215}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,56px);font-weight:900}
+h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+.pad{padding-block:clamp(56px,8vw,110px)}
+.sub{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin-top:14px;max-width:46ch}
+nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px;height:62px;overflow-x:auto;scrollbar-width:none}
+nav img{height:26px;margin-right:18px;flex:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:8px 11px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--blush);outline:none}
+.photo{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;overflow:hidden}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 38%,color-mix(in srgb,var(--pbg) 88%,transparent) 62%)}
+.photo.l::after{background:linear-gradient(270deg,transparent 38%,color-mix(in srgb,var(--pbg) 88%,transparent) 62%)}
+.photo .wrap{position:relative;width:100%;z-index:1}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(84vh,720px);background:var(--sbg)}
+.split .img{position:relative;overflow:hidden}
+.split .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split.r .img{order:2}
+.split .side{display:flex;align-items:center;padding:clamp(36px,5vw,72px) max(5vw,18px)}
+.split .box{max-width:560px}
+.split .trio div{background:rgba(255,255,255,.75)}
+.photo .box{margin-left:auto;width:min(560px,100%)}
+.photo.l .box{margin-left:0}
+.hero{background:#e8bd92}
+.hero::after{display:none}
+.hero>img{width:62%;right:auto;object-position:18% 50%;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.hero .box{width:min(520px,46%)}
+.hero .box{color:var(--ink)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--crim);padding:7px 14px;border-radius:999px}
+.hero h1{font-size:clamp(38px,5.4vw,68px);font-weight:900;margin-top:20px}
+.hero h1 em{font-style:normal;color:var(--crim)}
+.hero .task{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:40ch;color:#3a2a2a}
+.by{margin-top:26px;font-size:15px;color:#5a4440}
+.by b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.01em}
+.strip{background:var(--crim);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:38px}
+.strip b{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.strip span{display:block;margin-top:8px;font-size:15px;color:#ffd9e4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{background:#fff;color:var(--ink);font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.chip.c{background:var(--crim);color:#fff}
+.names{margin-top:18px;font-size:15px;color:#3b2c31}
+.names b{color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.trio div{background:rgba(255,255,255,.92);border-radius:18px;padding:16px}
+.trio b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900;color:var(--crim);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.trio span{display:block;font-size:14px;margin-top:6px;color:#3b2c31}
+.note{margin-top:18px;font-weight:600;font-size:17px}
+.painband{background:var(--crim);color:#fff}
+.painband .sub,.painband .src{color:#ffe1ea}
+.painband .trio{margin-top:34px;gap:16px}
+.painband .trio div{background:#fff;padding:24px;border-radius:22px}
+.painband .trio b{font-size:clamp(36px,4.4vw,58px)}
+.painband .note{font-size:clamp(18px,1.8vw,22px);margin-top:28px;max-width:52ch}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--crim);list-style:none;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid var(--crim);border-radius:999px;background:#fff}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+.fold{margin-top:16px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line);font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--soft);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px}
+.step{background:var(--blush);border-radius:22px;padding:22px 18px;position:relative}
+.step i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--crim);font-weight:900;margin-bottom:14px}
+.step b{display:block;font-size:13px;color:var(--crim);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.step p{font-size:16px;font-weight:600;margin-top:6px;line-height:1.35}
+.step.k{background:var(--crim);color:#fff}
+.step.k b{color:#ffd9e4}
+.step.k i{color:var(--crim)}
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pain div{border-top:3px solid var(--ink);padding-top:12px}
+.pain b{font-size:40px;font-weight:900;letter-spacing:-.03em}
+.pain span{display:block;font-size:15px;color:var(--soft)}
+.dark{background:var(--deep);color:#fff}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(90vh,780px)}
+.pos .pic{position:relative}
+.pos .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pos .txt{padding:clamp(40px,6vw,90px) max(5vw,18px);display:flex;flex-direction:column;justify-content:center}
+.big{font-size:clamp(40px,5.6vw,74px);font-weight:900;letter-spacing:-.035em;line-height:1}
+.big em{font-style:normal;color:#ff7aa0}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.vs div{border:1px solid #3d2e34;border-radius:16px;padding:14px 16px}
+.vs small{display:block;font-size:13px;color:#c8b6bd}
+.vs b{font-size:18px}
+.vs .me{background:var(--crim);border-color:var(--crim)}
+.vs .me small{color:#ffd9e4}
+.why3{margin-top:26px;display:grid;gap:10px}
+.why3 p{display:flex;gap:12px;font-size:16.5px;color:#eadde2}
+.why3 p::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:#ff7aa0;margin-top:.5em}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.brands div{background:#2a1d22;border-radius:16px;padding:14px}
+.brands b{font-size:17px}
+.brands span{display:block;font-size:14px;color:#c8b6bd;margin-top:4px}
+.budget{display:flex;height:64px;border-radius:18px;overflow:hidden;margin-top:40px}
+.budget div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.ln{border-radius:18px;padding:18px;background:#fafafa;border:1px solid var(--line)}
+.ln .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ln .h b{font-size:17px}
+.ln .h span{font-weight:900;color:var(--crim);white-space:nowrap;font-size:18px}
+.ln .dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.ln p{font-size:15px;color:var(--soft);margin-top:8px}
+.band{height:clamp(200px,26vw,360px);position:relative;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band h2{position:absolute;left:max(5vw,18px);bottom:28px;color:var(--ink)}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-1px}
+.mo{border-radius:22px;padding:22px;background:var(--blush)}
+.mo:nth-child(2){background:#f1c7d5}.mo:nth-child(3){background:#e690ad}.mo:nth-child(4){background:var(--crim);color:#fff}
+.mo small{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.mo h3{margin-top:6px;font-size:22px}
+.mo ul{margin:14px 0 0;padding-left:18px;font-size:15.5px}
+.mo li{margin:5px 0}
+.mo .g{margin-top:14px;font-weight:800;font-size:15px}
+.camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.cp{border-radius:22px;padding:22px;border:1.5px solid var(--line);background:#fff}
+.cp small{font-size:13px;font-weight:800;color:var(--crim);text-transform:uppercase;letter-spacing:.04em}
+.cp h3{margin-top:6px}
+.cp p{margin-top:8px;font-size:15.5px;color:var(--soft)}
+.tgt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:36px}
+.funnel{display:grid;gap:10px;justify-items:center}
+.fl{height:72px;border-radius:16px;background:var(--crim);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}
+.fl b{font-size:34px;font-weight:900;letter-spacing:-.03em}
+.fl span{font-weight:600;font-size:15px;text-align:right}
+.fl:nth-child(2){background:#a8244a}.fl:nth-child(3){background:#7c1c38}.fl:nth-child(4){background:var(--ink)}
+.kpis{display:grid;gap:12px}
+.kpi{border-radius:18px;padding:18px 20px;background:var(--blush);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.kpi span{font-weight:600;font-size:15.5px}
+.kpi b{font-size:26px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.mn{border-radius:24px;padding:26px;background:#2a1d22}
+.mn small{font-size:14px;font-weight:700;color:#c8b6bd}
+.mn b{display:block;font-size:clamp(40px,4.6vw,60px);font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-top:8px;white-space:nowrap}
+.mn p{color:#d9c9cf;font-size:15.5px;margin-top:8px}
+.mn.hi{background:var(--crim)}
+.mn.hi small,.mn.hi p{color:#ffe1ea}
+.dark details .fold{background:#fff;color:var(--ink)}
+.dark summary{background:transparent;color:#ff9ab8;border-color:#ff9ab8}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.end .pic{position:relative;min-height:420px}
+.end .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end .txt{padding:clamp(40px,6vw,90px) max(5vw,18px);background:var(--blush)}
+.todo{display:grid;gap:10px;margin-top:24px}
+.todo p{background:#fff;border-radius:14px;padding:12px 16px;font-weight:600;font-size:15.5px}
+footer{background:var(--deep);color:#cdbcc3;font-size:13.5px}
+footer .wrap{padding-block:34px;display:grid;gap:10px}
+footer img{height:28px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step.k{grid-column:1/-1}.camps,.lines{grid-template-columns:repeat(2,minmax(0,1fr))}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.pos,.end,.tgt{grid-template-columns:minmax(0,1fr)}.pos .pic,.end .pic{min-height:340px}.money{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.split{grid-template-columns:minmax(0,1fr);min-height:0}.split .img{height:320px}.split.r .img{order:0}.photo::after{display:none}.photo{display:block;min-height:0}.photo>img{position:relative;height:300px}.photo .box{width:100%;padding-block:28px}.photo .wrap{background:var(--pbg,#fff)}.hero .box{padding-top:24px;width:100%}.hero>img{width:100%;-webkit-mask-image:none;mask-image:none}.trio div{background:var(--blush)}}
+@media(max-width:600px){.steps,.camps,.lines,.months,.trio,.pain,.brands,.vs{grid-template-columns:minmax(0,1fr)}.fl b{font-size:28px}.budget{height:54px}.budget div{font-size:12px}table{font-size:13px}th,td{padding:7px 5px}}
+@media(prefers-reduced-motion:no-preference){.fl{animation:in .8s ease-out both}.fl:nth-child(2){animation-delay:.1s}.fl:nth-child(3){animation-delay:.2s}.fl:nth-child(4){animation-delay:.3s}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+.lines{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ln em{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:var(--crim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.ln .w{color:var(--ink);font-size:15.5px;margin-top:12px}
+.ln .how{margin-top:12px;font-size:15px}
+.ln .how ol{margin:0;padding-left:20px;color:var(--soft)}
+.ln .how li{margin:4px 0}
+.ln .y{margin-top:12px;background:var(--blush);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:14.5px}
+@media(max-width:820px){.lines{grid-template-columns:minmax(0,1fr)!important}}
+.filters{display:grid;gap:10px;margin-top:22px}
+.filters div{display:flex;gap:12px;background:rgba(255,255,255,.85);border-radius:16px;padding:14px}
+.filters i{font-style:normal;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--crim);color:#fff;font-weight:900}
+.filters p{font-size:15.5px}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.seg{border-radius:22px;padding:22px;background:var(--blush)}
+.seg.no{background:#f3f0f1}
+.seg small{font-size:12.5px;font-weight:800;color:var(--crim);text-transform:uppercase;letter-spacing:.05em}
+.seg.no small{color:var(--soft)}
+.seg h3{margin-top:6px}
+.seg .meta{font-size:14.5px;color:var(--soft);margin-top:6px}
+.seg p{font-size:15.5px;margin-top:10px}
+.seg .ex{font-weight:700;font-size:14.5px;color:var(--crim)}
+.roles td:first-child{white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--crim);color:#fff;margin-right:6px;white-space:nowrap}
+.pill.soft{background:var(--blush);color:var(--crim)}
+.whopick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
+.whopick div{border-top:3px solid var(--crim);padding-top:8px}
+.whopick div:nth-child(n+3){border-color:var(--line)}
+.whopick b{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.whopick span{display:block;font-size:13.5px;color:var(--soft)}
+.stmt{font-size:clamp(17px,1.6vw,20px);color:#eadde2;margin-top:18px;max-width:48ch}
+.stmt b{color:#fff}
+.cmp{margin-top:28px;font-size:15.5px}
+.cmp th.k,.cmp td.k{background:var(--blush);font-weight:600}
+.cmp th.k{color:var(--crim)}
+.cmp td{padding:14px 12px}
+.cmp td:first-child{width:18%}
+@media(max-width:820px){.segs{grid-template-columns:minmax(0,1fr)}.whopick{grid-template-columns:repeat(3,minmax(0,1fr))}.roles td:first-child{white-space:normal}}
+.beach{margin-top:14px;font-size:14.5px;background:var(--blush);border-radius:12px;padding:10px 14px;max-width:80ch}
+.risks{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.rk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.rk div{background:var(--blush);border-radius:16px;padding:14px 16px}
+.rk b{display:block;font-size:16px}
+.rk span{display:block;font-size:14.5px;color:var(--soft);margin-top:4px}
+@media(max-width:720px){.rk{grid-template-columns:minmax(0,1fr)}}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.pillars div{border:1px solid #3d2e34;border-radius:16px;padding:14px}
+.pillars b{display:block;font-size:16.5px;color:#ff9ab8}
+.pillars span{display:block;font-size:14px;color:#d9c9cf;margin-top:4px}
+.psrc{font-size:13.5px;color:#c8b6bd;margin-top:16px;max-width:60ch}
+@media(max-width:600px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><img src="img/logo_c.png" alt="Kivart">
+<a href="#buyer">Buyer</a><a href="#who">Roles</a><a href="#pain">Pain</a><a href="#position">Positioning</a><a href="#whyus">Why Kivart</a><a href="#budget">Budget</a><a href="#calendar">Calendar</a><a href="#targets">Targets</a><a href="#money">Spend vs earn</a></div></nav>
+
+<header class="photo hero" style="--pbg:#f2c9a5">
+ <img src="img/hero.jpg" alt="A hand opening a case of white Kivart earbuds on a peach background">
+ <div class="wrap"><div class="box">
+  <span class="tag">Kivart in the US · first 90 days</span>
+  <h1>Kivart just launched gifting in the US. <em>Nobody there knows it yet.</em></h1>
+  <p class="task">Here's how I'd turn a few expo leads and the new Kivart, Philips and Kent range into qualified US pipeline, starting from zero.</p>
+  <p class="by">A 90-day plan<b>by Avira Bedi</b></p>
+ </div></div>
+</header>
+
+<section class="strip" aria-label="The plan in four numbers"><div class="wrap">
+ <div><b>~685</b><span>US companies we target</span></div>
+ <div><b>₹5.6L</b><span>total budget for 90 days</span></div>
+ <div><b>45 → 17</b><span>qualified leads → meetings booked</span></div>
+ <div><b>₹79L</b><span>pipeline created, 2 paid pilots</span></div>
+</div></section>
+
+<section class="split" id="buyer" style="--sbg:#ffb0bb">
+ <div class="img"><img src="img/woman.jpg" alt="Woman wearing a Kivart earbud against a pink background" style="object-position:47% 30%"></div>
+ <div class="side"><div class="box">
+  <h2>Who we sell to first</h2>
+  <p class="sub" style="color:#3b2c31">US companies that also have a team in India. Here's how I got there, in three filters.</p>
+  <div class="filters">
+   <div><i>1</i><p><b>Where can a new brand win?</b> Where US platforms are weak and Kivart is strong: gifting one team spread across the US and India.</p></div>
+   <div><i>2</i><p><b>Which industries?</b> Where employees use our products at work every day: people on calls and laptops all day.</p></div>
+   <div><i>3</i><p><b>What size?</b> Big enough for year-round gifting (~$45K a year), small enough that one People leader decides.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="pad" id="who"><div class="wrap">
+ <h2>The companies, and the people inside them</h2>
+ <div class="segs">
+  <div class="seg"><small>Primary</small><h3>Hybrid tech teams</h3><p class="meta">B2B SaaS, IT &amp; engineering · <b>200–2,000 people</b></p><p>On calls all day, hiring all year. Earbuds and chargers get used daily; onboarding kits are needed every month.</p><p class="ex">Postman · Whatfix · Mindtickle · Icertis · Druva · Highspot</p></div>
+  <div class="seg"><small>Primary</small><h3>Customer-facing ops teams</h3><p class="meta">Healthcare billing, support centres · <b>1,000–10,000, PE-backed</b></p><p>Agents on calls 6–8 hours a day: the earbud mic is their work tool. High turnover means constant onboarding kits.</p><p class="ex">Plutus Health · Infinx · Vee Healthtek · Cosentus</p></div>
+  <div class="seg no"><small>Not now</small><h3>Fortune 500 &amp; tiny US-only firms</h3><p class="meta">10,000+ or under 100 people</p><p>Big ones take 6–12 months of procurement and already have Snappy or Sendoso contracts. Tiny ones are served by Goody's free plan.</p></div>
+ </div>
+ <h3 style="margin-top:44px">Which roles we talk to, and in what order</h3>
+ <div class="scroll"><table class="roles">
+  <thead><tr><th>Role</th><th>Their part in buying gifts</th><th>How we treat them</th></tr></thead>
+  <tbody>
+   <tr><td><b>HR / Head of People</b></td><td>Owns the employee gifting budget and signs off</td><td><span class="pill">Decision maker</span> Main pitch: one partner, both countries, on time</td></tr>
+   <tr><td><b>People Ops / Workplace manager</b></td><td>Runs onboarding kits and festive gifting day to day</td><td><span class="pill">Daily user</span> Gets the sample kit; we make their job easier</td></tr>
+   <tr><td><b>India HR / India site lead</b></td><td>Feels the India-side pain first (late, worse gifts)</td><td><span class="pill">Our way in</span> We meet them in person in Bengaluru, then they introduce us to the US team</td></tr>
+   <tr><td><b>Sales &amp; Marketing leaders</b></td><td>Buy client gifts and event giveaways</td><td><span class="pill soft">Later</span> We expand to them once People Ops is a happy customer</td></tr>
+   <tr><td><b>Procurement / Finance</b></td><td>Approves new vendors on bigger orders (~$25K+)</td><td><span class="pill soft">Pre-empt</span> We hand them a ready vendor pack: USD invoice, tax forms, certifications</td></tr>
+  </tbody></table></div>
+ <div class="whopick">
+  <div><b>34%</b><span>Ops / Admin / Procurement</span></div><div><b>17%</b><span>HR / People</span></div><div><b>16%</b><span>Sales / Client success</span></div><div><b>12%</b><span>Executives</span></div><div><b>4%</b><span>Marketing</span></div>
+ </div>
+ <p class="src">Who picks employee gifts in US companies (Custom Ink 2026, 509 buyers). That's why we start with People and Ops, not Marketing. Market: ~685 US companies with India centres (Zinnov–Nasscom 2026).</p>
+ <p class="beach"><b>Why only ~685?</b> It's the beachhead: a small, reachable list where we win first. Phase 2 widens to US-only field teams (power banks, car chargers) and client gifting by Sales and Marketing leaders.</p>
+</div></section>
+
+<section class="painband pad" id="pain"><div class="wrap">
+ <h2>Today, their India team gets a worse gift, later</h2>
+ <p class="sub">US platforms ship across borders. India taxes every parcel and restricts batteries.</p>
+ <div class="trio"><div><b>~28%</b><span>duty on every parcel into India</span></div><div><b>2–10 days</b><span>stuck in customs</span></div><div><b>up to 5x</b><span>the cost of the same swag</span></div></div>
+ <p class="note">Kivart makes its products in India and ships the same kit to the US. One gift, both countries.</p>
+ <p class="src">PerkUp 2026 India shipping guide; Swageazy founder, YourStory.</p>
+</div></section>
+
+<section class="pad" id="journey"><div class="wrap">
+ <h2>Where it breaks today</h2>
+ <p class="sub">The same five steps, every time a US company tries to gift a team in two countries.</p>
+ <div class="steps">
+  <div class="step"><i>1</i><b>Trigger</b><p>New hires, Diwali + US holidays, a new India office</p></div>
+  <div class="step"><i>2</i><b>They search</b><p>"How do I send swag to India?"</p></div>
+  <div class="step"><i>3</i><b>They use</b><p>Snappy or Goody for the US, a local vendor for India</p></div>
+  <div class="step"><i>4</i><b>It breaks</b><p>Two vendors, two budgets, late India gifts, constant chasing</p></div>
+  <div class="step k"><i>5</i><b>Kivart</b><p>One partner, the same kit, delivered on time</p></div>
+ </div>
+ <div class="pain">
+  <div><b>59%</b><span>of Goody's bad reviews are about support</span></div>
+  <div><b>34%</b><span>say the gift came late or never</span></div>
+  <div><b>53%</b><span>of HR teams struggle to choose what to send</span></div>
+ </div>
+ <p class="src">Trustpilot (86 Goody reviews read, Nov 2026); Custom Ink HR survey 2026 (n=303). SwagUp: holiday boxes ordered in November "were never shipped".</p>
+</div></section>
+
+<section class="dark pos" id="position">
+ <div class="pic"><img src="img/sound.jpg" alt="Kivart speaker saying 'Thank you for choosing your brand'"></div>
+ <div class="txt">
+  <p style="color:#ff9ab8;font-weight:700">Positioning</p>
+  <p class="big" style="margin-top:10px">One team. One welcome. <em>Wherever they work.</em></p>
+  <p class="stmt">For People leaders whose teams sit in different offices, cities or countries, Kivart is the gifting partner that gives <b>every employee the same welcome</b>. We curate trusted brands (Philips, Kent and our own Kivart tech) into ready kits, add your branding, and deliver the same kit to every office. We start with the hardest case: US companies with teams in India.</p>
+  <div class="vs">
+   <div><small>With US platforms</small><b>HQ gets the curated box. Remote and overseas teams get a substitute, a delay, or a customs bill.</b></div>
+   <div class="me"><small>With Kivart</small><b>Every office gets the same kit, and it says "Welcome to [your company]".</b></div>
+  </div>
+  <div class="pillars">
+   <div><b>Trusted brands, curated</b><span>Philips, Kent and Kivart in ready kits, not thousands of options</span></div>
+   <div><b>Same kit, every office</b><span>We stock every item ourselves, so no team gets a substitute</span></div>
+   <div><b>Your brand on every gift</b><span>Branded packaging on all kits; on Kivart tech, even a welcome sound</span></div>
+  </div>
+  <p class="psrc">Why it matters: new hires who get a welcome kit on day one are nearly twice as likely to feel they belong (34% vs 18%), and 64% say cheap gear creates a bad first impression (Custom Ink 2026).</p>
+  <div class="brands"><div><b>Kivart</b><span>Hero tech, made to order</span></div><div><b>Philips</b><span>Premium name in both countries</span></div><div><b>Kent</b><span>India team's Diwali gift</span></div></div>
+ </div>
+</section>
+
+<section class="pad" id="whyus"><div class="wrap">
+ <h2>Why buy from Kivart instead of the platform you already use?</h2>
+ <p class="sub">The platforms are good at choice and speed in the US. Here's where they fall short for a team in two countries, and what Kivart does instead.</p>
+ <div class="scroll"><table class="cmp">
+  <thead><tr><th></th><th>Snappy, Goody, SwagUp today</th><th class="k">With Kivart</th></tr></thead>
+  <tbody>
+   <tr><td><b>Where the gift comes from</b></td><td>Orders are routed to many third-party vendors, so stock and quality vary</td><td class="k">We hold the stock for every brand we sell, and make our own Kivart range</td></tr>
+   <tr><td><b>Your India team</b></td><td>Shipped across the border: ~28% duty, customs delays, batteries restricted. Or a different local vendor</td><td class="k">The same kit, delivered locally in India</td></tr>
+   <tr><td><b>Your brand</b></td><td>A logo printed on someone else's product</td><td class="k">Branded packaging on every kit, plus logo and welcome sound built into Kivart products</td></tr>
+   <tr><td><b>Choosing</b></td><td>Thousands of options; 53% of HR teams struggle to decide</td><td class="k">Three ready kits per occasion</td></tr>
+   <tr><td><b>When something goes wrong</b></td><td>Support tickets; 59% of Goody's bad reviews are about support</td><td class="k">One named account manager for both countries</td></tr>
+   <tr><td><b>Cost</b></td><td>Platform fees (Sendoso $15K–100K a year) or a markup per gift</td><td class="k">No platform fee; pay per kit</td></tr>
+  </tbody></table></div>
+ <p class="src">Where platforms still win: gift cards, instant e-gifts, huge catalogues. We don't fight there. Sources: Trustpilot (Nov 2026), Custom Ink 2026, PerkUp 2026, Sendoso pricing via Docket 2026.</p>
+</div></section>
+
+<section class="pad" id="budget"><div class="wrap">
+ <h2>₹5.6 lakh, spent only where meetings come from</h2>
+ <p class="sub">An unfunded brand can't buy awareness, so every rupee goes to getting a meeting. Here's what each line pays for, how it works and why.</p>
+ <div class="budget" role="img" aria-label="Budget split">
+  <div style="width:43%;background:#c22b54">Kits + outreach 43%</div>
+  <div style="width:24%;background:#8f1f3f">LinkedIn 24%</div>
+  <div style="width:18%;background:#171717">Event 18%</div>
+  <div style="width:7%;background:#e690ad">Content</div>
+  <div style="width:4%;background:#f1c7d5"></div>
+  <div style="width:4%;background:#d8cdd1"></div>
+ </div>
+ <div class="lines">
+  <div class="ln"><div class="h"><b><i class="dot" style="background:#c22b54"></i>Sample kits + outreach</b><span>₹2.4L</span></div>
+   <p class="w"><em>What</em>40 sample kits with the prospect's own logo and welcome sound (₹1.92L), plus outreach tools (₹48K).</p>
+   <div class="how"><em>How it works</em><ol><li>Sales Navigator finds US companies hiring in both India and the US.</li><li>We message their India HR lead or US People lead on LinkedIn and email: "Can we send you a sample kit with your logo?" They share the office address.</li><li>Kits go by courier: within India locally, to the US by DHL from India.</li><li>We follow up on day 3, 7 and 14 by email, LinkedIn and a call, and offer a pilot.</li></ol></div>
+   <p class="y"><em>Why</em>A physical package on someone's desk gets a 4.4% response vs 0.12% for a cold email (ANA/DMA 2025). A specific gift to the right company turns into meetings 20–35% of the time.</p></div>
+  <div class="ln"><div class="h"><b><i class="dot" style="background:#8f1f3f"></i>LinkedIn</b><span>₹1.32L</span></div>
+   <p class="w"><em>What</em>Founder and team posts, ads to our company list (₹1L), and 1–2 HR creator collabs (₹32K).</p>
+   <div class="how"><em>How it works</em><ol><li>The founder posts 3 times a week: factory, kits, customs costs, client stories.</li><li>3–4 team members (design, ops, sales) post or reshare weekly from their own profiles.</li><li>The best founder posts are boosted as Thought Leader Ads, shown only to People and HR leaders at our 685 companies.</li><li>1–2 US People Ops creators (5–20K followers) unbox a kit and talk about gifting a team in two countries.</li></ol></div>
+   <p class="y"><em>Why</em>Personal profiles get 63% more engagement than company pages. Boosted founder posts cost $2.29 a click vs $13.23 for normal ads. Buyers trust peers most (73%), which is what creators are.</p></div>
+  <div class="ln"><div class="h"><b><i class="dot" style="background:#171717"></i>Bengaluru dinner</b><span>₹1L</span></div>
+   <p class="w"><em>What</em>An invite-only dinner for 10–15 India HR and site leads of US companies.</p>
+   <div class="how"><em>How it works</em><ol><li>We invite 60 people through LinkedIn, personal email and co-working community managers.</li><li>Topic: "making the India team feel like HQ". Each guest finds a kit with their own logo at their seat.</li><li>Guests co-write a short US–India People Ops playbook with their names on it.</li><li>Within a week: a follow-up meeting, and an intro to their US People lead.</li></ol></div>
+   <p class="y"><em>Why</em>Buyers trust peers most (73%). A small dinner builds pipeline where a big expo only builds awareness, and Kivart is based in India, so it's the cheapest way to meet decision-makers.</p></div>
+  <div class="ln"><div class="h"><b><i class="dot" style="background:#e690ad"></i>Content</b><span>₹40K</span></div>
+   <p class="w"><em>What</em>A US–India gifting cost guide, a kit photo and video shoot, and the first case study.</p>
+   <div class="how"><em>How it works</em><ol><li>The founder writes the cost guide from our own shipping invoices; a freelancer designs it.</li><li>One shoot day gives photos and short videos for every post, email and page.</li><li>The first pilot becomes a case study with real dates and photos from both offices.</li></ol></div>
+   <p class="y"><em>Why</em>Buyers read 3–5 pieces of content before talking to sales, and they trust specific proof over brochures.</p></div>
+  <div class="ln"><div class="h"><b><i class="dot" style="background:#f1c7d5"></i>Website + Instagram</b><span>₹25K</span></div>
+   <p class="w"><em>What</em>A US page on the existing Shopify site and Instagram proof reels.</p>
+   <div class="how"><em>How it works</em><ol><li>The US page shows dollar prices, three kit options, a sample request form and the On-Time Board.</li><li>Instagram posts 3 reels a week: unboxings, factory quality checks, the welcome sound.</li><li>Small ads show these reels only to people who already visited the site.</li></ol></div>
+   <p class="y"><em>Why</em>83% of buyers research before they call, and a vendor's own site is their second most trusted source (55%). This is the "are they real?" check.</p></div>
+  <div class="ln"><div class="h"><b><i class="dot" style="background:#d8cdd1"></i>Buffer</b><span>₹23K</span></div>
+   <p class="w"><em>What</em>Extra kits for the hottest accounts, and reprints.</p>
+   <div class="how"><em>How it works</em><ol><li>Used only when an account replies and wants more kits for its team, or a dinner guest asks for samples.</li></ol></div>
+   <p class="y"><em>Why</em>Keeps the best leads moving without waiting for budget approval.</p></div>
+ </div>
+ <details><summary>Free channels we add, and what we skip</summary><div class="fold">
+  <p><b>Add (free):</b> HR Slack communities (People Geek ~35K members; answer, never pitch), co-working and India-centre setup partners, WhatsApp for India HR, email nurture, founder podcast spots.</p>
+  <p style="margin-top:10px"><b>Skip for now:</b> X (our buyer doesn't choose vendors there), Google Search (almost no US searches yet), Meta cold ads and influencers (wrong context), big US expo booths ($15K+ plus travel).</p>
+  <p class="src">Sources: ANA/DMA 2025; ZenABM 2026 LinkedIn benchmarks; SurveyMonkey × Reddit 2026; excludes salaries and founder travel.</p>
+ </div></details>
+</div></section>
+
+<section id="calendar">
+ <div class="band"><img src="img/giftbox.jpg" alt="Hands holding a wrapped gift box on a pink background"><h2>90 days, month by month</h2></div>
+ <div class="wrap pad" style="padding-top:28px">
+  <div class="months">
+   <div class="mo"><small>December</small><h3>Get ready</h3><ul><li>List 200 companies</li><li>US page with dollar prices</li><li>Make 40 kits</li></ul><p class="g">Prep</p></div>
+   <div class="mo"><small>January</small><h3>Day-one kits</h3><ul><li>Re-engage expo leads</li><li>US launch + On-Time Board</li><li>Kit wave 1</li></ul><p class="g">10 MQLs · 4 meetings booked</p></div>
+   <div class="mo"><small>February</small><h3>Both countries</h3><ul><li>Bengaluru dinner</li><li>Kit wave 2</li><li>Pilot offer for warm leads</li></ul><p class="g">20 MQLs · 7 meetings booked</p></div>
+   <div class="mo"><small>March</small><h3>Appreciation</h3><ul><li>Mar 5 + Mar 8 offer</li><li>First case study</li><li>Book the Year</li></ul><p class="g">15 MQLs · 6 meetings booked</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pad" style="background:var(--blush);padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+ <h2>Six campaigns only Kivart can run</h2>
+ <div class="camps">
+  <div class="cp"><small>January</small><h3>Hear Your Welcome</h3><p>A sample kit with their logo that says "Welcome to [their company]" when switched on.</p></div>
+  <div class="cp"><small>January on</small><h3>The Customs Diary</h3><p>Real duty and delay numbers from our own shipments become the US–India cost guide.</p></div>
+  <div class="cp"><small>February</small><h3>The Bengaluru Table</h3><p>A dinner for India leads of US companies. They co-write a People Ops playbook.</p></div>
+  <div class="cp"><small>From launch</small><h3>The On-Time Board</h3><p>A public record of every delivery: date agreed vs date delivered. Proof, not a claim.</p></div>
+  <div class="cp"><small>March 1–8</small><h3>One Week, Two Offices</h3><p>US Appreciation Day and India's Women's Day: one order, both teams.</p></div>
+  <div class="cp"><small>Late March</small><h3>Book the Year</h3><p>Lock 2027 dates for onboarding, Customer Service Week, Diwali and holidays.</p></div>
+ </div>
+</div></section>
+
+<section class="pad" id="targets"><div class="wrap">
+ <h2>What 90 days realistically produce</h2>
+ <p class="sub">Marketing creates and qualifies the pipeline; the founder closes it. Each step is a smaller group from the one before.</p>
+ <div class="tgt">
+  <div class="funnel">
+   <div class="fl" style="width:100%"><b>45</b><span>right-fit people raise a hand (MQLs)</span></div>
+   <div class="fl" style="width:84%"><b>17</b><span>meetings booked</span></div>
+   <div class="fl" style="width:68%"><b>6</b><span>have a real need</span></div>
+   <div class="fl" style="width:52%"><b>2</b><span>pay for a pilot (closed by founder)</span></div>
+  </div>
+  <div class="kpis">
+   <div class="kpi"><span>Cost per lead</span><b>₹12,400</b></div>
+   <div class="kpi"><span>Cost per meeting</span><b>₹33,000</b></div>
+   <div class="kpi"><span>Pipeline value</span><b>₹79 lakh</b></div>
+   <div class="kpi"><span>2027 dates booked early</span><b>3 companies</b></div>
+  </div>
+ </div>
+ <details><summary>Where the 45 leads come from</summary><div class="fold"><div class="scroll"><table>
+  <thead><tr><th>Source</th><th>Assumption</th><th class="n">Leads</th><th class="n">Meetings booked</th></tr></thead>
+  <tbody>
+  <tr><td>Expo leads</td><td>~50 leads, 30% fit</td><td class="n">6</td><td class="n">3</td></tr>
+  <tr><td>Sample kits</td><td>40 kits, 12% meet (benchmark 20–35%)</td><td class="n">12</td><td class="n">5</td></tr>
+  <tr><td>Cold email</td><td>320 contacts, ~1% positive</td><td class="n">3</td><td class="n">2</td></tr>
+  <tr><td>LinkedIn ads</td><td>~$200 per lead</td><td class="n">5</td><td class="n">1</td></tr>
+  <tr><td>Organic + referrals</td><td>Conservative</td><td class="n">5</td><td class="n">1</td></tr>
+  <tr><td>Bengaluru dinner</td><td>60 invited, 10 come</td><td class="n">10</td><td class="n">4</td></tr>
+  <tr><td>Virtual roundtable</td><td>6 right-fit attendees</td><td class="n">4</td><td class="n">1</td></tr>
+  </tbody></table></div>
+  <p class="src">Commit (minimum): 35 leads · 12 meetings booked · 4 opportunities · 2 pilots. Benchmarks: Sales.co 2026 (2.09% reply, 14% positive); Metadata 2026 (~$202/lead).</p></div></details>
+ <div class="risks"><h3>Assumptions and risks, and how I'd fix each in week one</h3>
+  <div class="rk"><div><b>Gross margin ~35%</b><span>Get the real margin per kit from the founders and re-run cost per meeting and payback.</span></div>
+  <div><b>~50 expo leads</b><span>Pull the actual list, tag each by fit, and reset the expo row of the targets.</span></div>
+  <div><b>No US fulfilment partner yet</b><span>Shortlist 2–3 US 3PLs and price one bulk shipment; until then, US orders ship from India with lead time agreed upfront.</span></div></div>
+ </div>
+</div></section>
+
+<section class="dark pad" id="money"><div class="wrap">
+ <h2>What we spend vs what we earn</h2>
+ <p class="sub" style="color:#d9c9cf">Revenue sourced by marketing, closed by the founder. Day 90 nearly pays for itself; the real return comes as pilots grow.</p>
+ <div class="money">
+  <div class="mn"><small>We spend</small><b>₹5.6L</b><p>90 days, all channels</p></div>
+  <div class="mn"><small>We earn by day 90</small><b>₹4.4L</b><p>2 paid pilots: 75 onboarding kits (India + US)</p></div>
+  <div class="mn hi"><small>By month 12</small><b>₹72L</b><p>revenue · ₹25L gross profit · 4.5x return · paid back in 5–6 months</p></div>
+ </div>
+ <details><summary>See the 12-month math</summary><div class="fold"><div class="scroll"><table>
+  <thead><tr><th>Revenue from Q1 work</th><th class="n">Low</th><th class="n">Base</th><th class="n">High</th></tr></thead>
+  <tbody>
+  <tr><td>Q1 pilots</td><td class="n">₹2L</td><td class="n">₹4.4L</td><td class="n">₹7L</td></tr>
+  <tr><td>Q2 deals from Q1 pipeline</td><td class="n">₹13L</td><td class="n">₹20L</td><td class="n">₹26L</td></tr>
+  <tr><td>A pilot becomes a full-year account</td><td class="n">₹0</td><td class="n">₹30L</td><td class="n">₹60L</td></tr>
+  <tr><td>Book the Year orders</td><td class="n">₹9L</td><td class="n">₹18L</td><td class="n">₹26L</td></tr>
+  <tr><td><b>Total</b></td><td class="n"><b>₹24L</b></td><td class="n"><b>₹72L</b></td><td class="n"><b>₹1.2Cr</b></td></tr>
+  </tbody></table></div>
+  <p class="src">Assumes a 35% gross margin, kits at ~₹4,000 (India) / ~$90 (US), and a 25% close rate. To confirm with the founders.</p></div></details>
+</div></section>
+
+<section class="end">
+ <div class="pic"><img src="img/box.jpg" alt="Kivart crimson 'Unwrap the magic' gift box"></div>
+ <div class="txt">
+  <h2>My first 30 days as Brand &amp; Marketing Lead</h2>
+  <div class="todo">
+   <p><b>Fix the front door.</b> A US page with dollar prices, three kit options and the On-Time Board; India-only messaging out.</p>
+   <p><b>Build the proof.</b> Kit photo and video shoot, the US–India cost guide, reviews from 10 existing Indian clients.</p>
+   <p><b>Start the content engine.</b> Founder and team posting, the 685-company list loaded for LinkedIn ads.</p>
+   <p><b>Launch "Hear Your Welcome".</b> The first 20 kits go out; every warm reply goes to the founder within 24 hours.</p>
+   <p><b>Measure from day one.</b> One lead definition, a simple CRM, and a weekly dashboard: leads, meetings booked, cost per meeting.</p>
+  </div>
+  <p class="by" style="margin-top:30px">Thank you<b>Avira Bedi</b></p>
+ </div>
+</section>
+
+<footer><div class="wrap">
+ <img src="img/logo_w.png" alt="Kivart">
+ <p>Sources: kivartlabs.com (Nov 2026); Zinnov–Nasscom GCC Landscape 2026; Custom Ink surveys 2026; Tremendous 2025; SurveyMonkey × Reddit 2026; ZenABM and Metadata 2026; ANA/DMA 2025; Sales.co 2026; LinkedIn Ad Library; Trustpilot, G2 and Gartner reviews; PerkUp 2026. Images: Kivart.</p>
+</div></footer>
+
+</body>
+</html>
